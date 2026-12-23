@@ -1,26 +1,24 @@
-xdg-dbus-proxy (0.1.7-1deepin2) unstable; urgency=medium
+xdg-dbus-proxy (0.1.9-1) unstable; urgency=high
 
-  * fix(cve): CVE-2026-94422 - the deepin1 patch was an incomplete
-    backport: three call sites still used the pre-rename
-    queue_expected_reply()/steal_expected_reply(), which broke the build
-    (implicit-function-declaration, and undefined reference at link) and
-    omitted the destination check that actually fixes the vulnerability.
-    Regenerate it from upstream e4465a0 (0.1.8) and add the upstream
-    reply regression tests.
+  * New upstream release
+    - Fix message filtering bypass vulnerabilities
+      (CVE-2026-94422, GHSA-2cgv-pwcq-wvpq, Closes: #1148782)
+  * Mention CVE-2026-93676 in previous changelog entry
+  * d/patches/series: Remove empty patch series
 
- -- lichenggang <lichenggang@uniontech.com>  Tue, 13 Oct 2026 10:25:13 +0800
+ -- Simon McVittie <smcv@debian.org>  Wed, 23 Sep 2026 15:07:42 +0100
 
-xdg-dbus-proxy (0.1.7-1deepin1) unstable; urgency=medium
+xdg-dbus-proxy (0.1.8-1) unstable; urgency=high
 
-  * fix(cve): CVE-2026-93676 (low) - Revert "Don't require TALK
-    permission for broadcast rules"   Upstream:
-    https://github.com/flatpak/xdg-dbus-
-    proxy/commit/7cf6be73b7ad84f3c54d6fdae069c955948f78e4
-  * fix(cve): CVE-2026-94422 (unknown) - tests: Add basic test coverage
-    for reply handling   Upstream: https://github.com/flatpak/xdg-dbus-
-    proxy/commit/78045ceec1330bd40c91a44d1b89e2bf108410fe
+  * New upstream release
+    - Fix a vulnerability in access control for receiving broadcasts.
+      In 0.1.6 and 0.1.7, a malicious or compromised Flatpak app could
+      receive any broadcast D-Bus message on the session bus or the AT-SPI
+      bus, leading to unintended information disclosure.
+      (CVE-2026-93676, GHSA-r7hp-698j-2h6c, Closes: #1144129)
+  * Mention #1132939 in previous changelog entry
 
- -- deepin-ci-robot <packages@deepin.org>  Mon, 21 Sep 2026 15:22:32 +0800
+ -- Simon McVittie <smcv@debian.org>  Tue, 11 Aug 2026 13:32:52 +0100
 
 xdg-dbus-proxy (0.1.7-1) unstable; urgency=medium
 
@@ -28,7 +26,7 @@ xdg-dbus-proxy (0.1.7-1) unstable; urgency=medium
     - Prevent Flatpak apps from receiving D-Bus traffic that they should
       not have been able to receive, by using legacy eavesdropping
       match rules
-      (CVE-2026-34080, GHSA-vjp5-hjfm-7677)
+      (CVE-2026-34080, GHSA-vjp5-hjfm-7677) (Closes: #1132939)
 
  -- Simon McVittie <smcv@debian.org>  Tue, 07 Apr 2026 19:29:20 +0100
 
